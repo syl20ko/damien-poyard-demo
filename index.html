@@ -1,0 +1,647 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Damien POYARD — Accordéoniste professionnel · Boutique musicale</title>
+<meta name="description" content="Damien POYARD, accordéoniste et chanteur professionnel. Écoutez et téléchargez ses titres en MP3. Animations thé dansant, spectacles, événements.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --gold:#C4952A;--gold-light:#dbb44e;--gold-dark:#a37b1e;--gold-glow:rgba(196,149,42,0.25);
+  --warm-red:#c45a4a;--warm-coral:#d4806a;--warm-amber:#e8a840;
+  --bg:#111113;--bg-warm:#19191d;--bg-card:#1e1e24;--bg-card-hover:#282830;
+  --text:#f0f0f5;--text-muted:#a0a0b0;--text-dim:#606070;
+  --radius:12px;--radius-sm:8px;
+}
+html{scroll-behavior:smooth}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);line-height:1.6;-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4{font-family:'Playfair Display',serif;font-weight:700;line-height:1.2}
+a{color:inherit;text-decoration:none}
+img{max-width:100%;height:auto;display:block}
+button,.btn{cursor:pointer;font-family:'DM Sans',sans-serif}
+
+@keyframes fadeUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
+@keyframes pulse{0%,100%{transform:scaleY(0.3)}50%{transform:scaleY(1)}}
+@keyframes glow{0%,100%{opacity:0.6}50%{opacity:1}}
+@keyframes floatUp{0%{transform:translateY(10px);opacity:0}100%{transform:translateY(0);opacity:1}}
+.reveal{opacity:0;transform:translateY(30px);transition:opacity 0.7s ease,transform 0.7s ease}
+.reveal.visible{opacity:1;transform:translateY(0)}
+@media(prefers-reduced-motion:reduce){
+  .reveal{opacity:1;transform:none;transition:none}
+  .eq-bar,.spotlight{animation:none !important}
+}
+
+/* === NAV === */
+.nav{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(17,17,19,0.88);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid rgba(196,149,42,0.12);padding:0 2rem;height:72px;display:flex;align-items:center;justify-content:space-between}
+.nav-logo img{height:48px;width:auto}
+.nav-links{display:flex;gap:2rem;align-items:center;list-style:none}
+.nav-links a{font-size:0.9rem;font-weight:500;color:var(--text-muted);transition:color 0.2s}
+.nav-links a:hover{color:var(--gold)}
+.nav-cart{position:relative;color:var(--text-muted);transition:color 0.2s}
+.nav-cart:hover{color:var(--gold)}
+.nav-cart svg{width:22px;height:22px}
+.cart-badge{position:absolute;top:-6px;right:-8px;background:var(--gold);color:var(--bg);font-size:0.65rem;font-weight:700;width:16px;height:16px;border-radius:50%;display:flex;align-items:center;justify-content:center}
+.nav-hamburger{display:none;background:none;border:none;color:var(--text);padding:4px}
+.nav-hamburger svg{width:28px;height:28px}
+
+/* === HERO === */
+.hero{position:relative;min-height:100vh;display:flex;align-items:flex-end;justify-content:center;padding-bottom:8vh;overflow:hidden}
+.hero-bg{position:absolute;inset:0;z-index:0}
+.hero-bg img{width:100%;height:100%;object-fit:cover;object-position:center 20%;filter:brightness(0.7)}
+.hero-bg::after{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(196,149,42,0.15) 0%,rgba(17,17,19,0.3) 30%,rgba(17,17,19,0.6) 60%,rgba(17,17,19,0.92) 100%)}
+.hero-spotlights{position:absolute;inset:0;z-index:0;overflow:hidden;pointer-events:none}
+.spotlight{position:absolute;border-radius:50%;filter:blur(80px);animation:glow 4s ease-in-out infinite}
+.spotlight-1{width:400px;height:400px;background:rgba(196,149,42,0.12);top:-100px;right:10%;animation-delay:0s}
+.spotlight-2{width:300px;height:300px;background:rgba(212,128,106,0.08);bottom:10%;left:5%;animation-delay:1.5s}
+.spotlight-3{width:250px;height:250px;background:rgba(232,168,64,0.1);top:30%;left:40%;animation-delay:3s}
+.hero-content{position:relative;z-index:1;padding:2rem;max-width:800px;text-align:center}
+.hero-name{font-size:clamp(2.8rem,7vw,5rem);color:var(--text);letter-spacing:0.02em;margin-bottom:0.25rem;text-shadow:0 2px 30px rgba(196,149,42,0.3)}
+.hero-name span{color:var(--gold)}
+.hero-tagline{font-size:clamp(1rem,2.2vw,1.3rem);color:var(--text-muted);font-weight:400;margin-bottom:0.5rem;font-family:'Playfair Display',serif;font-style:italic}
+.hero-eq{display:flex;gap:4px;justify-content:center;margin:1.5rem 0;height:28px;align-items:flex-end}
+.eq-bar{width:4px;border-radius:2px;animation:pulse 1s ease-in-out infinite}
+.eq-bar:nth-child(odd){background:var(--gold)}
+.eq-bar:nth-child(even){background:var(--warm-amber)}
+.eq-bar:nth-child(1){height:40%;animation-delay:0s}
+.eq-bar:nth-child(2){height:70%;animation-delay:0.15s}
+.eq-bar:nth-child(3){height:50%;animation-delay:0.3s}
+.eq-bar:nth-child(4){height:90%;animation-delay:0.1s}
+.eq-bar:nth-child(5){height:60%;animation-delay:0.25s}
+.eq-bar:nth-child(6){height:80%;animation-delay:0.4s}
+.eq-bar:nth-child(7){height:45%;animation-delay:0.05s}
+.eq-bar:nth-child(8){height:75%;animation-delay:0.2s}
+.eq-bar:nth-child(9){height:55%;animation-delay:0.35s}
+.hero-ctas{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;margin-top:2rem}
+.btn-gold{display:inline-flex;align-items:center;gap:0.5rem;padding:0.9rem 2.2rem;background:linear-gradient(135deg,var(--gold),var(--warm-amber));color:var(--bg);font-weight:700;font-size:1rem;border:none;border-radius:var(--radius);transition:transform 0.15s,box-shadow 0.3s;box-shadow:0 4px 20px rgba(196,149,42,0.3)}
+.btn-gold:hover{transform:translateY(-2px);box-shadow:0 6px 30px rgba(196,149,42,0.45)}
+.btn-outline{display:inline-flex;align-items:center;gap:0.5rem;padding:0.9rem 2.2rem;background:transparent;color:var(--text);font-weight:600;font-size:1rem;border:2px solid rgba(245,240,232,0.25);border-radius:var(--radius);transition:border-color 0.2s,color 0.2s,background 0.2s}
+.btn-outline:hover{border-color:var(--gold);color:var(--gold);background:rgba(196,149,42,0.08)}
+.btn-gold svg,.btn-outline svg{width:18px;height:18px}
+
+/* === SECTIONS === */
+section{padding:5rem 2rem}
+.container{max-width:1200px;margin:0 auto}
+.section-title{font-size:clamp(1.8rem,3.5vw,2.5rem);margin-bottom:0.5rem}
+.section-accent{width:50px;height:3px;background:linear-gradient(90deg,var(--gold),var(--warm-amber));border-radius:2px;margin-bottom:2.5rem}
+
+/* === PHOTO BANNER === */
+.photo-banner{position:relative;padding:0;overflow:hidden;height:300px}
+.photo-banner img{width:100%;height:100%;object-fit:cover}
+.photo-banner::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,var(--bg) 0%,transparent 20%,transparent 80%,var(--bg) 100%)}
+
+/* === LATEST RELEASES === */
+.tracks-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:1.5rem;margin-bottom:2rem}
+.track-card{background:var(--bg-card);border-radius:var(--radius);overflow:hidden;border:1px solid rgba(196,149,42,0.08);transition:border-color 0.3s,transform 0.2s,box-shadow 0.3s}
+.track-card:hover{border-color:rgba(196,149,42,0.25);transform:translateY(-3px);box-shadow:0 8px 30px rgba(196,149,42,0.08)}
+.track-top{display:flex;gap:1rem;padding:1.25rem 1.25rem 0.75rem}
+.track-art{width:80px;height:80px;border-radius:var(--radius-sm);flex-shrink:0;display:flex;align-items:center;justify-content:center;position:relative}
+.track-art .play-btn{width:38px;height:38px;background:rgba(17,17,19,0.6);border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:background 0.2s,transform 0.15s;position:absolute;border:none}
+.track-art .play-btn:hover{background:var(--gold);transform:scale(1.1)}
+.track-art .play-btn svg{width:16px;height:16px;fill:white;margin-left:2px}
+.track-info{flex:1;min-width:0}
+.track-name{font-weight:600;font-size:1rem;margin-bottom:0.2rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.track-meta{display:flex;gap:0.5rem;align-items:center;flex-wrap:wrap}
+.genre-badge{font-size:0.7rem;font-weight:600;text-transform:uppercase;letter-spacing:0.05em;padding:0.2rem 0.55rem;border-radius:4px;background:rgba(196,149,42,0.15);color:var(--gold)}
+.track-duration{font-size:0.8rem;color:var(--text-dim)}
+.pro-badge{font-size:0.65rem;font-weight:700;text-transform:uppercase;letter-spacing:0.05em;padding:0.2rem 0.55rem;border-radius:4px;background:linear-gradient(135deg,var(--gold),var(--warm-amber));color:var(--bg)}
+.track-player{padding:0.5rem 1.25rem;display:flex;align-items:center;gap:0.75rem}
+.wave-bar{flex:1;height:32px;display:flex;align-items:center;gap:1px;overflow:hidden}
+.wave-bar span{display:block;width:3px;flex-shrink:0;border-radius:1px;background:rgba(196,149,42,0.18)}
+.wave-bar span.played{background:var(--gold)}
+.track-time{font-size:0.75rem;color:var(--text-dim);white-space:nowrap}
+.track-bottom{display:flex;align-items:center;justify-content:space-between;padding:0.75rem 1.25rem;border-top:1px solid rgba(196,149,42,0.06)}
+.track-price{font-size:1.1rem;font-weight:700;color:var(--gold)}
+.btn-cart{display:inline-flex;align-items:center;gap:0.4rem;padding:0.5rem 1rem;font-size:0.8rem;font-weight:600;background:rgba(196,149,42,0.1);color:var(--gold);border:1px solid rgba(196,149,42,0.2);border-radius:var(--radius-sm);transition:background 0.2s,border-color 0.2s}
+.btn-cart:hover{background:rgba(196,149,42,0.2);border-color:var(--gold)}
+.btn-cart svg{width:14px;height:14px}
+.section-link{display:inline-flex;align-items:center;gap:0.4rem;color:var(--gold);font-weight:600;font-size:0.95rem;transition:gap 0.2s}
+.section-link:hover{gap:0.7rem}
+.section-link svg{width:16px;height:16px}
+
+/* === GENRES === */
+.genres-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:1rem}
+.genre-card{padding:1.5rem 1.25rem;border-radius:var(--radius);text-align:center;cursor:pointer;transition:transform 0.2s,box-shadow 0.3s;border:1px solid rgba(196,149,42,0.06);position:relative;overflow:hidden}
+.genre-card::before{content:'';position:absolute;inset:0;opacity:0;background:radial-gradient(circle at 50% 80%,var(--gold-glow),transparent 70%);transition:opacity 0.3s}
+.genre-card:hover{transform:translateY(-4px);box-shadow:0 8px 30px rgba(196,149,42,0.12)}
+.genre-card:hover::before{opacity:1}
+.genre-card svg{width:32px;height:32px;margin:0 auto 0.75rem;opacity:0.9;position:relative}
+.genre-name{font-family:'Playfair Display',serif;font-size:1.1rem;font-weight:700;margin-bottom:0.25rem;position:relative}
+.genre-count{font-size:0.8rem;color:var(--text-muted);position:relative}
+
+/* === HOW IT WORKS === */
+.steps-section{background:var(--bg-warm);position:relative;overflow:hidden}
+.steps-section::before{content:'';position:absolute;top:0;left:50%;transform:translateX(-50%);width:600px;height:600px;background:radial-gradient(circle,rgba(196,149,42,0.06) 0%,transparent 70%);pointer-events:none}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:2rem;text-align:center;position:relative}
+.step-icon{width:72px;height:72px;border-radius:50%;background:linear-gradient(135deg,rgba(196,149,42,0.12),rgba(232,168,64,0.08));border:2px solid rgba(196,149,42,0.2);display:flex;align-items:center;justify-content:center;margin:0 auto 1rem}
+.step-icon svg{width:28px;height:28px;color:var(--gold)}
+.step-num{font-size:0.75rem;font-weight:700;color:var(--warm-amber);text-transform:uppercase;letter-spacing:0.1em;margin-bottom:0.4rem}
+.step h3{font-size:1.2rem;margin-bottom:0.4rem}
+.step p{font-size:0.9rem;color:var(--text-muted);max-width:280px;margin:0 auto}
+
+/* === GALLERY === */
+.gallery{padding:0;overflow:hidden}
+.gallery-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:4px}
+.gallery-grid img{width:100%;height:220px;object-fit:cover;transition:transform 0.4s,filter 0.4s;filter:brightness(0.85) saturate(1.1)}
+.gallery-grid img:hover{transform:scale(1.05);filter:brightness(1) saturate(1.2)}
+
+/* === AGENDA === */
+.agenda{position:relative;overflow:hidden}
+.agenda-bg{position:absolute;inset:0;z-index:0}
+.agenda-bg img{width:100%;height:100%;object-fit:cover;opacity:0.18;filter:saturate(1.2)}
+.agenda-bg::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,var(--bg) 0%,rgba(17,17,19,0.5) 50%,var(--bg) 100%)}
+.agenda-content{position:relative;z-index:1}
+.events-list{display:flex;flex-direction:column;gap:1rem;margin-bottom:2rem}
+.event-card{display:flex;align-items:center;gap:1.5rem;padding:1.25rem 1.5rem;background:rgba(36,30,21,0.88);border-radius:var(--radius);border:1px solid rgba(196,149,42,0.1);backdrop-filter:blur(6px);transition:border-color 0.2s,background 0.2s}
+.event-card:hover{border-color:rgba(196,149,42,0.3);background:rgba(36,30,21,0.95)}
+.event-date{text-align:center;min-width:60px;flex-shrink:0}
+.event-day{font-family:'Playfair Display',serif;font-size:1.8rem;font-weight:700;color:var(--gold);line-height:1}
+.event-month{font-size:0.75rem;text-transform:uppercase;letter-spacing:0.08em;color:var(--text-muted);font-weight:600}
+.event-info{flex:1}
+.event-title{font-weight:600;font-size:1.05rem;margin-bottom:0.15rem}
+.event-location{font-size:0.85rem;color:var(--text-muted);display:flex;align-items:center;gap:0.3rem}
+.event-location svg{width:14px;height:14px;flex-shrink:0}
+.btn-reserve{padding:0.55rem 1.25rem;font-size:0.8rem;font-weight:600;border:2px solid var(--gold);color:var(--gold);background:transparent;border-radius:var(--radius-sm);transition:background 0.2s,color 0.2s;white-space:nowrap}
+.btn-reserve:hover{background:var(--gold);color:var(--bg)}
+
+/* === NEWSLETTER === */
+.newsletter{position:relative;overflow:hidden;text-align:center;border-top:1px solid rgba(196,149,42,0.12);border-bottom:1px solid rgba(196,149,42,0.12)}
+.newsletter::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,#1a1a20 0%,#252530 30%,#1a1a20 60%,#19191d 100%)}
+.newsletter::after{content:'';position:absolute;top:-100px;left:50%;transform:translateX(-50%);width:500px;height:500px;background:radial-gradient(circle,rgba(196,149,42,0.12) 0%,transparent 60%);pointer-events:none}
+.newsletter .container{position:relative;z-index:1}
+.newsletter-form{display:flex;gap:0.75rem;max-width:480px;margin:1.5rem auto 0;flex-wrap:wrap;justify-content:center}
+.newsletter-form input{flex:1;min-width:240px;padding:0.9rem 1.25rem;background:rgba(17,17,19,0.7);border:1.5px solid rgba(196,149,42,0.2);border-radius:var(--radius-sm);color:var(--text);font-size:0.95rem;font-family:'DM Sans',sans-serif;outline:none;transition:border-color 0.2s,box-shadow 0.2s}
+.newsletter-form input:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(196,149,42,0.1)}
+.newsletter-form input::placeholder{color:var(--text-dim)}
+.newsletter-small{font-size:0.8rem;color:var(--text-dim);margin-top:0.75rem}
+
+/* === ABOUT === */
+.about{position:relative;overflow:hidden}
+.about-inner{display:flex;gap:3rem;align-items:center}
+.about-photo{flex:0 0 320px;border-radius:var(--radius);overflow:hidden;box-shadow:0 8px 40px rgba(0,0,0,0.4);border:2px solid rgba(196,149,42,0.15)}
+.about-photo img{width:100%;height:auto;filter:saturate(1.1)}
+.about-text{flex:1}
+.about-text p{font-size:1.05rem;line-height:1.8;color:var(--text-muted);margin-bottom:1.25rem}
+.about-text p strong{color:var(--text);font-weight:600}
+
+/* === FOOTER === */
+.footer{background:var(--bg-card);border-top:1px solid rgba(196,149,42,0.1);padding:3rem 2rem 2rem}
+.footer-top{display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:2rem;max-width:1200px;margin:0 auto;padding-bottom:2rem;border-bottom:1px solid rgba(196,149,42,0.06)}
+.footer-logo img{height:40px;margin-bottom:1rem}
+.footer-tagline{font-size:0.85rem;color:var(--text-dim);max-width:280px}
+.footer-links{list-style:none;display:flex;flex-direction:column;gap:0.5rem}
+.footer-links a{font-size:0.9rem;color:var(--text-muted);transition:color 0.2s}
+.footer-links a:hover{color:var(--gold)}
+.footer-social{display:flex;gap:0.75rem}
+.footer-social a{width:38px;height:38px;border-radius:50%;background:rgba(196,149,42,0.08);display:flex;align-items:center;justify-content:center;transition:background 0.2s}
+.footer-social a:hover{background:rgba(196,149,42,0.2)}
+.footer-social svg{width:18px;height:18px;color:var(--text-muted)}
+.footer-bottom{max-width:1200px;margin:1.5rem auto 0;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem}
+.footer-copy{font-size:0.8rem;color:var(--text-dim)}
+.footer-badges{display:flex;gap:1rem;align-items:center}
+.footer-badges span{font-size:0.75rem;color:var(--text-dim);display:flex;align-items:center;gap:0.3rem}
+.footer-badges svg{width:16px;height:16px}
+
+/* === RESPONSIVE === */
+@media(max-width:768px){
+  .nav-links{display:none}
+  .nav-hamburger{display:block}
+  .tracks-grid{grid-template-columns:1fr}
+  .genres-grid{grid-template-columns:repeat(3,1fr)}
+  .steps{grid-template-columns:1fr;gap:2.5rem}
+  .event-card{flex-wrap:wrap}
+  .event-card .btn-reserve{width:100%}
+  .footer-top{flex-direction:column}
+  section{padding:3.5rem 1.25rem}
+  .gallery-grid{grid-template-columns:repeat(2,1fr)}
+  .gallery-grid img{height:160px}
+  .about-inner{flex-direction:column}
+  .about-photo{flex:none;width:100%;max-width:400px}
+  .photo-banner{height:180px}
+}
+@media(max-width:480px){
+  .genres-grid{grid-template-columns:repeat(2,1fr)}
+  .hero-ctas{flex-direction:column;align-items:center}
+  .track-top{flex-direction:column;align-items:flex-start}
+  .track-art{width:100%;height:140px;border-radius:var(--radius-sm)}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav">
+  <a href="#" class="nav-logo"><img src="images/logo-light.png" alt="Damien POYARD Production"></a>
+  <ul class="nav-links">
+    <li><a href="#boutique">Boutique</a></li>
+    <li><a href="#genres">Nouveautés</a></li>
+    <li><a href="#agenda">Agenda</a></li>
+    <li><a href="#about">À propos</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="#" class="nav-cart" aria-label="Panier">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+    <span class="cart-badge">0</span>
+  </a>
+  <button class="nav-hamburger" aria-label="Menu">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+  </button>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg">
+    <img src="images/damien-portrait.jpg" alt="Damien Poyard jouant de l'accordéon sur scène">
+  </div>
+  <div class="hero-spotlights" aria-hidden="true">
+    <div class="spotlight spotlight-1"></div>
+    <div class="spotlight spotlight-2"></div>
+    <div class="spotlight spotlight-3"></div>
+  </div>
+  <div class="hero-content">
+    <h1 class="hero-name">Damien <span>POYARD</span></h1>
+    <p class="hero-tagline">Accordéoniste · Chanteur · Producteur</p>
+    <div class="hero-eq" aria-hidden="true">
+      <div class="eq-bar"></div><div class="eq-bar"></div><div class="eq-bar"></div>
+      <div class="eq-bar"></div><div class="eq-bar"></div><div class="eq-bar"></div>
+      <div class="eq-bar"></div><div class="eq-bar"></div><div class="eq-bar"></div>
+    </div>
+    <div class="hero-ctas">
+      <a href="#boutique" class="btn-gold">
+        <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+        Écouter les titres
+      </a>
+      <a href="#contact" class="btn-outline">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+        Me contacter
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- TRANSITION — Warm glow divider -->
+<div style="height:80px;background:linear-gradient(to bottom,rgba(17,17,19,0),var(--bg));position:relative;overflow:hidden">
+  <div style="position:absolute;bottom:0;left:50%;transform:translateX(-50%);width:200px;height:2px;background:linear-gradient(90deg,transparent,var(--gold),transparent)"></div>
+</div>
+
+<!-- BOUTIQUE -->
+<section id="boutique">
+  <div class="container reveal">
+    <h2 class="section-title">Dernières sorties</h2>
+    <div class="section-accent"></div>
+    <div class="tracks-grid">
+
+      <div class="track-card">
+        <div class="track-top">
+          <div class="track-art" style="background:linear-gradient(135deg,#1e1e30,#2e2e45)">
+            <button class="play-btn" aria-label="Écouter"><svg viewBox="0 0 24 24"><polygon points="6 3 20 12 6 21"/></svg></button>
+          </div>
+          <div class="track-info">
+            <div class="track-name">Mille étoiles dans le ciel</div>
+            <div class="track-meta">
+              <span class="genre-badge">Boléro</span>
+              <span class="track-duration">3:42</span>
+            </div>
+          </div>
+        </div>
+        <div class="track-player"><div class="wave-bar" aria-hidden="true"></div><span class="track-time">0:30</span></div>
+        <div class="track-bottom">
+          <span class="track-price">2,99 €</span>
+          <button class="btn-cart"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg> Ajouter au panier</button>
+        </div>
+      </div>
+
+      <div class="track-card">
+        <div class="track-top">
+          <div class="track-art" style="background:linear-gradient(135deg,#2a1525,#45203a)">
+            <button class="play-btn" aria-label="Écouter"><svg viewBox="0 0 24 24"><polygon points="6 3 20 12 6 21"/></svg></button>
+          </div>
+          <div class="track-info">
+            <div class="track-name">Harbanera</div>
+            <div class="track-meta">
+              <span class="genre-badge">Tango</span>
+              <span class="track-duration">2:42</span>
+              <span class="pro-badge">Licence Pro</span>
+            </div>
+          </div>
+        </div>
+        <div class="track-player"><div class="wave-bar" aria-hidden="true"></div><span class="track-time">0:30</span></div>
+        <div class="track-bottom">
+          <span class="track-price">3,49 €</span>
+          <button class="btn-cart"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg> Ajouter au panier</button>
+        </div>
+      </div>
+
+      <div class="track-card">
+        <div class="track-top">
+          <div class="track-art" style="background:linear-gradient(135deg,#152520,#204035)">
+            <button class="play-btn" aria-label="Écouter"><svg viewBox="0 0 24 24"><polygon points="6 3 20 12 6 21"/></svg></button>
+          </div>
+          <div class="track-info">
+            <div class="track-name">Le Baléo</div>
+            <div class="track-meta">
+              <span class="genre-badge">Danse en ligne</span>
+              <span class="track-duration">3:45</span>
+            </div>
+          </div>
+        </div>
+        <div class="track-player"><div class="wave-bar" aria-hidden="true"></div><span class="track-time">0:30</span></div>
+        <div class="track-bottom">
+          <span class="track-price">2,49 €</span>
+          <button class="btn-cart"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg> Ajouter au panier</button>
+        </div>
+      </div>
+
+      <div class="track-card">
+        <div class="track-top">
+          <div class="track-art" style="background:linear-gradient(135deg,#2a1518,#451e25)">
+            <button class="play-btn" aria-label="Écouter"><svg viewBox="0 0 24 24"><polygon points="6 3 20 12 6 21"/></svg></button>
+          </div>
+          <div class="track-info">
+            <div class="track-name">Luisa Morena</div>
+            <div class="track-meta">
+              <span class="genre-badge">Paso</span>
+              <span class="track-duration">2:31</span>
+            </div>
+          </div>
+        </div>
+        <div class="track-player"><div class="wave-bar" aria-hidden="true"></div><span class="track-time">0:30</span></div>
+        <div class="track-bottom">
+          <span class="track-price">2,99 €</span>
+          <button class="btn-cart"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg> Ajouter au panier</button>
+        </div>
+      </div>
+
+      <div class="track-card">
+        <div class="track-top">
+          <div class="track-art" style="background:linear-gradient(135deg,#1e1e28,#35304a)">
+            <button class="play-btn" aria-label="Écouter"><svg viewBox="0 0 24 24"><polygon points="6 3 20 12 6 21"/></svg></button>
+          </div>
+          <div class="track-info">
+            <div class="track-name">La Casa de Luisa</div>
+            <div class="track-meta">
+              <span class="genre-badge">Marche Festive</span>
+              <span class="track-duration">3:19</span>
+              <span class="pro-badge">Licence Pro</span>
+            </div>
+          </div>
+        </div>
+        <div class="track-player"><div class="wave-bar" aria-hidden="true"></div><span class="track-time">0:30</span></div>
+        <div class="track-bottom">
+          <span class="track-price">3,99 €</span>
+          <button class="btn-cart"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg> Ajouter au panier</button>
+        </div>
+      </div>
+
+      <div class="track-card">
+        <div class="track-top">
+          <div class="track-art" style="background:linear-gradient(135deg,#1a1828,#2a2a48)">
+            <button class="play-btn" aria-label="Écouter"><svg viewBox="0 0 24 24"><polygon points="6 3 20 12 6 21"/></svg></button>
+          </div>
+          <div class="track-info">
+            <div class="track-name">Escapade Mexicaine</div>
+            <div class="track-meta">
+              <span class="genre-badge">Valse</span>
+              <span class="track-duration">3:09</span>
+            </div>
+          </div>
+        </div>
+        <div class="track-player"><div class="wave-bar" aria-hidden="true"></div><span class="track-time">0:30</span></div>
+        <div class="track-bottom">
+          <span class="track-price">2,99 €</span>
+          <button class="btn-cart"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg> Ajouter au panier</button>
+        </div>
+      </div>
+
+    </div>
+    <a href="#" class="section-link">
+      Voir toute la boutique
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+    </a>
+  </div>
+</section>
+
+<!-- GENRES -->
+<section id="genres" style="background:var(--bg-card)">
+  <div class="container reveal">
+    <h2 class="section-title">Parcourir par genre</h2>
+    <div class="section-accent"></div>
+    <div class="genres-grid">
+      <a href="#" class="genre-card" style="background:linear-gradient(135deg,rgba(196,149,42,0.1),rgba(196,149,42,0.02))">
+        <svg viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="1.5"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+        <div class="genre-name">Valse</div>
+        <div class="genre-count">12 titres</div>
+      </a>
+      <a href="#" class="genre-card" style="background:linear-gradient(135deg,rgba(196,90,74,0.1),rgba(196,90,74,0.02))">
+        <svg viewBox="0 0 24 24" fill="none" stroke="var(--warm-red)" stroke-width="1.5"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+        <div class="genre-name">Paso-Doble</div>
+        <div class="genre-count">8 titres</div>
+      </a>
+      <a href="#" class="genre-card" style="background:linear-gradient(135deg,rgba(170,100,60,0.1),rgba(170,100,60,0.02))">
+        <svg viewBox="0 0 24 24" fill="none" stroke="var(--warm-coral)" stroke-width="1.5"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+        <div class="genre-name">Tango</div>
+        <div class="genre-count">6 titres</div>
+      </a>
+      <a href="#" class="genre-card" style="background:linear-gradient(135deg,rgba(180,160,60,0.1),rgba(180,160,60,0.02))">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#b4a03c" stroke-width="1.5"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26"/></svg>
+        <div class="genre-name">Java</div>
+        <div class="genre-count">5 titres</div>
+      </a>
+      <a href="#" class="genre-card" style="background:linear-gradient(135deg,rgba(232,168,64,0.1),rgba(232,168,64,0.02))">
+        <svg viewBox="0 0 24 24" fill="none" stroke="var(--warm-amber)" stroke-width="1.5"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+        <div class="genre-name">Musette</div>
+        <div class="genre-count">15 titres</div>
+      </a>
+      <a href="#" class="genre-card" style="background:linear-gradient(135deg,rgba(160,100,140,0.1),rgba(160,100,140,0.02))">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#a0648c" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>
+        <div class="genre-name">Boléro</div>
+        <div class="genre-count">4 titres</div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- COMMENT ÇA MARCHE -->
+<section class="steps-section">
+  <div class="container reveal">
+    <h2 class="section-title" style="text-align:center">Comment ça marche</h2>
+    <div class="section-accent" style="margin:0 auto 2.5rem"></div>
+    <div class="steps">
+      <div class="step">
+        <div class="step-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/></svg>
+        </div>
+        <div class="step-num">Étape 1</div>
+        <h3>Écoutez</h3>
+        <p>Preview de 30 secondes sur chaque titre, directement depuis la boutique</p>
+      </div>
+      <div class="step">
+        <div class="step-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="1" y="4" width="22" height="16" rx="2" ry="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>
+        </div>
+        <div class="step-num">Étape 2</div>
+        <h3>Achetez</h3>
+        <p>Paiement sécurisé PayPal, téléchargement immédiat de vos fichiers MP3</p>
+      </div>
+      <div class="step">
+        <div class="step-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        </div>
+        <div class="step-num">Étape 3</div>
+        <h3>Profitez</h3>
+        <p>Licence personnelle ou professionnelle incluse. Re-téléchargement illimité</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section class="gallery" aria-label="Galerie photos">
+  <div class="gallery-grid">
+    <img src="images/damien-concert-1.jpg" alt="Damien Poyard face au public qui danse" loading="lazy">
+    <img src="images/photo-2.jpg" alt="Public les mains en l'air" loading="lazy">
+    <img src="images/damien-concert-2.jpg" alt="Damien jouant de l'accordéon sur scène" loading="lazy">
+    <img src="images/photo-1.jpg" alt="Vue depuis la scène, salle comble" loading="lazy">
+    <img src="images/photo-3.jpg" alt="Salle de banquet en fête" loading="lazy">
+    <img src="images/damien-concert-3.jpg" alt="Damien Poyard souriant en backstage" loading="lazy">
+    <img src="images/photo-4.jpg" alt="Public en fête avec bâtons lumineux" loading="lazy">
+    <img src="images/damien-portrait.jpg" alt="Portrait de Damien Poyard avec son accordéon" loading="lazy">
+  </div>
+</section>
+
+<!-- AGENDA -->
+<section id="agenda" class="agenda">
+  <div class="agenda-bg">
+    <img src="images/damien-concert-1.jpg" alt="" aria-hidden="true">
+  </div>
+  <div class="container agenda-content reveal">
+    <h2 class="section-title">Prochaines dates</h2>
+    <div class="section-accent"></div>
+    <div class="events-list">
+      <div class="event-card">
+        <div class="event-date"><div class="event-day">12</div><div class="event-month">Juil.</div></div>
+        <div class="event-info">
+          <div class="event-title">Thé Dansant de Printemps</div>
+          <div class="event-location"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg> Salle des Fêtes, Mâcon</div>
+        </div>
+        <button class="btn-reserve">Réserver</button>
+      </div>
+      <div class="event-card">
+        <div class="event-date"><div class="event-day">19</div><div class="event-month">Juil.</div></div>
+        <div class="event-info">
+          <div class="event-title">Festival Musette</div>
+          <div class="event-location"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg> Parc Municipal, Chalon-sur-Saône</div>
+        </div>
+        <button class="btn-reserve">Réserver</button>
+      </div>
+      <div class="event-card">
+        <div class="event-date"><div class="event-day">02</div><div class="event-month">Août</div></div>
+        <div class="event-info">
+          <div class="event-title">Soirée Dansante</div>
+          <div class="event-location"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg> Casino, Vichy</div>
+        </div>
+        <button class="btn-reserve">Réserver</button>
+      </div>
+      <div class="event-card">
+        <div class="event-date"><div class="event-day">15</div><div class="event-month">Août</div></div>
+        <div class="event-info">
+          <div class="event-title">Bal du 15 Août</div>
+          <div class="event-location"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg> Place de la Mairie, Tournus</div>
+        </div>
+        <button class="btn-reserve">Réserver</button>
+      </div>
+    </div>
+    <a href="#contact" class="section-link">
+      Vous organisez un événement ? Contactez-moi
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+    </a>
+  </div>
+</section>
+
+<!-- NEWSLETTER -->
+<section class="newsletter" id="contact">
+  <div class="container reveal" style="max-width:600px;text-align:center">
+    <h2 class="section-title">Nouveaux titres en avant-première</h2>
+    <p style="color:var(--text-muted);margin-top:0.5rem">Recevez un email à chaque sortie de nouveaux morceaux</p>
+    <form class="newsletter-form" onsubmit="return false">
+      <input type="email" placeholder="votre@email.com" aria-label="Adresse email">
+      <button type="submit" class="btn-gold">S'inscrire</button>
+    </form>
+    <p class="newsletter-small">Rejoignez les passionnés d'accordéon. Désabonnement en un clic.</p>
+  </div>
+</section>
+
+<!-- À PROPOS -->
+<section id="about" class="about">
+  <div class="container reveal">
+    <h2 class="section-title">À propos</h2>
+    <div class="section-accent"></div>
+    <div class="about-inner">
+      <div class="about-photo">
+        <img src="images/damien-concert-2.jpg" alt="Damien Poyard jouant de l'accordéon">
+      </div>
+      <div class="about-text">
+        <p>Depuis plus de <strong>20 ans</strong>, Damien POYARD parcourt la France pour partager sa passion de l'accordéon. Des thés dansants aux festivals, il anime chaque année des <strong>centaines d'événements</strong> et fait danser des milliers de personnes.</p>
+        <p>Sa fougue, son dynamisme et ses talents de chanteur et d'animateur séduisent aussi bien les danseurs confirmés que ceux qui viennent avant tout <strong>passer un bon moment</strong> dans la joie et la bonne humeur.</p>
+        <p>Auteur-compositeur et producteur, il propose aujourd'hui son catalogue musical en téléchargement — des <strong>arrangements originaux</strong> pour les passionnés de danse et les professionnels de l'animation.</p>
+        <a href="#" class="section-link">
+          En savoir plus
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-top">
+    <div>
+      <a href="#" class="footer-logo"><img src="images/logo-light.png" alt="Damien POYARD Production"></a>
+      <p class="footer-tagline">Accordéoniste professionnel, chanteur et producteur. Musique en téléchargement et animations sur toute la France.</p>
+    </div>
+    <ul class="footer-links">
+      <li><a href="#boutique">Boutique</a></li>
+      <li><a href="#agenda">Agenda</a></li>
+      <li><a href="#contact">Contact</a></li>
+      <li><a href="#">Mentions légales</a></li>
+      <li><a href="#">CGV</a></li>
+    </ul>
+    <div>
+      <div class="footer-social">
+        <a href="#" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></a>
+        <a href="#" aria-label="YouTube"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19.1c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.43z"/><polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02" fill="var(--bg)"/></svg></a>
+        <a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg></a>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span class="footer-copy">© 2026 Damien POYARD Production. Tous droits réservés.</span>
+    <div class="footer-badges">
+      <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg> Paiement sécurisé</span>
+      <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg> Téléchargement immédiat</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+document.querySelectorAll('.wave-bar').forEach(bar => {
+  const count = 55;
+  for (let i = 0; i < count; i++) {
+    const span = document.createElement('span');
+    const h = 4 + Math.floor(Math.abs(Math.sin(i * 0.4)) * 22 + (i % 3) * 3);
+    span.style.height = h + 'px';
+    if (i < count * 0.35) span.classList.add('played');
+    bar.appendChild(span);
+  }
+});
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); } });
+}, { threshold: 0.12 });
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
